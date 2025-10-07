@@ -1,0 +1,28 @@
+# Kasus 4: Hitung Suhu T (PV = nRT)
+# R = 8.314 Pa·m³/(mol·K)
+# Konversi: 1 atm = 101325 Pa (jika perlu), tapi data sudah Pa dan m³
+
+def konversi_p(p, satuan):
+    if satuan.lower() == 'atm':
+        return p * 101325
+    else:  # asumsikan Pa
+        return p
+
+def konversi_v(v, satuan):
+    if satuan.lower() == 'l':
+        return v * 0.001
+    else:  # asumsikan m³
+        return v
+
+# Input data (sesuai kasus: P=101325 Pa, V=0.02 m³, n=1)
+p_input = float(input("Masukkan P: ") or "101325")
+sat_p = input("Satuan P (atm/pa, default pa): ") or "pa"
+p = konversi_p(p_input, sat_p)
+v_input = float(input("Masukkan V: ") or "0.02")
+sat_v = input("Satuan V (l/m3, default m3): ") or "m3"
+v = konversi_v(v_input, sat_v)
+n = float(input("Masukkan n (mol, default 1): ") or "1")
+
+R = 8.314
+t = (p * v) / (n * R)
+print(f"Suhu T = {t:.2f} K")
